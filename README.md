@@ -1,27 +1,27 @@
 # Decoding Match Success Across Tournament Phases
 
-## Explainable Machine Learning Analysis of the 2026 FIFA World Cup
+## An Explainable Machine Learning Analysis of the 2026 FIFA World Cup
 
-This repository contains reproducibility materials for the study:
+This repository contains the analysis notebook, validation scripts, manuscript-facing figures and tables, and supplementary materials for the study:
 
 **Decoding Match Success Across Tournament Phases: An Explainable Machine Learning Analysis of Performance Indicators in the 2026 FIFA World Cup.**
 
-## Study overview
+## 1. Study overview
 
 The study examines match success in the 2026 FIFA World Cup using explainable machine-learning methods.
 
-The analytical dataset contains 208 team-match observations from 104 matches.
+The primary analytical dataset contains:
 
-The binary outcome is defined as:
+- 208 team-match observations
+- 104 unique matches
+- 14 predictors
+- A binary outcome: Win (1) or Non-win (0)
 
-- Win = 1
-- Non-win = 0
+Matches decided by penalty shootouts are classified according to the match result before the shootout. When a match is level before the penalty shootout, both teams are coded as non-wins.
 
-Matches decided by penalty shootouts are classified according to the match result before the shootout. Therefore, when a match is level before the penalty shootout, both teams are coded as non-wins.
+## 2. Predictors
 
-## Predictors
-
-The final analysis uses 14 predictors:
+The primary analysis uses 14 predictors:
 
 1. FIFA ranking difference
 2. Attempts on target
@@ -36,15 +36,34 @@ The final analysis uses 14 predictors:
 11. Saves
 12. Save percentage
 13. Distance covered
-14. Zone 4 low-speed sprinting
+14. Zone 4 sprinting
 
-FIFA ranking difference is defined as:
+The corresponding notebook variable names are:
 
-**Opponent FIFA ranking position - focal-team FIFA ranking position**
+- `Ranking_Difference`
+- `Attempts_on_Target_per90`
+- `Corner_Kicks_per90`
+- `Crosses_per90`
+- `Ball_Possession_%`
+- `Completed_Passes_per90`
+- `Completed_Line_Breaks_per90`
+- `Defensive_Pressures_per90`
+- `Forced_Turnovers_per90`
+- `Second_Balls_per90`
+- `Saves_per90`
+- `Save_percentage`
+- `Distance_per_90_recalculated`
+- `Zone4_per90`
 
-A positive value therefore indicates that the focal team was better ranked than its opponent.
+Zone 4 sprinting is defined as activity in the 20–25 km/h speed range.
 
-## Primary analysis
+FIFA ranking difference is calculated as:
+
+**Opponent FIFA ranking position − focal-team FIFA ranking position**
+
+A positive value indicates that the focal team had a better FIFA ranking position than its opponent.
+
+## 3. Primary analysis
 
 The primary analysis normalizes 11 exposure-dependent performance indicators to a 90-minute basis.
 
@@ -54,59 +73,125 @@ The following variables are not exposure-normalized:
 - Ball possession
 - Save percentage
 
-Three machine-learning algorithms are evaluated:
+Three machine-learning algorithms are included:
 
 - Elastic Net logistic regression
 - Random Forest
 - XGBoost
 
-Model evaluation uses nested stratified group cross-validation, with Match_ID as the grouping unit. This prevents the two team observations from the same match from being split between training and test sets.
+The documented cross-validation design uses `Match_ID` as the grouping variable, keeping the two team observations from the same match together when folds are constructed.
 
-The outer cross-validation uses five folds. Hyperparameter tuning within each outer training set uses five inner folds.
+The configured design specifies five outer folds and five inner folds, with a random seed of 42.
 
-The random seed is 42.
+**Important implementation clarification:** The archived primary aggregate results use previously verified historical out-of-fold (OOF) predictions. The run manifest records `run_nested_cv = false`. Therefore, the five-by-five cross-validation configuration should not be interpreted as evidence that nested cross-validation was rerun to produce the archived aggregate results.
 
-## Explainability analysis
+## 4. Explainability analysis
 
-XGBoost is retained as the focal model for explainability.
+XGBoost is the focal model for explainability.
 
-Out-of-fold SHAP values are generated only for observations held out in each outer test fold.
+The archived analysis uses historical out-of-fold SHAP values for the 208 team-match observations. Global feature importance is summarized using mean absolute SHAP values.
 
-Positive SHAP values shift the model output toward the win class, whereas negative SHAP values shift the model output toward the non-win class.
+Positive SHAP values shift the model output toward the win class, whereas negative SHAP values shift it toward the non-win class.
 
-In SHAP beeswarm figures, color represents the predictor value and does not represent match outcome.
+In SHAP beeswarm figures, color represents the predictor value, not the match outcome.
 
-Global feature importance is summarized using mean absolute SHAP values.
+The phase difference in mean absolute SHAP importance is defined as:
 
-## Tournament-phase analysis
+**Knockout-stage mean absolute SHAP − Group-stage mean absolute SHAP**
 
-Model performance and SHAP importance are examined separately for the group stage and knockout stage.
+The run manifest records 14 SHAP predictors and 5,000 SHAP bootstrap resamples.
 
-The SHAP phase difference is defined as:
+The archived aggregate analyses in Sections 12–14 use historical OOF prediction and SHAP archives. The manifest confirms that model retraining was not performed in those sections.
 
-**Knockout-stage mean absolute SHAP - Group-stage mean absolute SHAP**
+## 5. Uncertainty estimation and tournament phases
 
-Uncertainty is estimated using 5,000 match-level bootstrap resamples, preserving the paired team observations belonging to each match.
+Model performance and SHAP importance are examined separately for group-stage and knockout-stage matches.
 
-## Sensitivity analysis
+Uncertainty estimation uses match-level bootstrap procedures, preserving the paired team observations belonging to each match.
 
-A sensitivity analysis repeats the complete machine-learning pipeline using raw full-match totals rather than per-90 normalized values for the exposure-dependent predictors.
+The archived run manifest records:
 
-This evaluates the robustness of the main predictive and explainability findings to the treatment of match exposure.
+- 5,000 primary bootstrap resamples
+- 5,000 SHAP bootstrap resamples
+- 54 phase-bootstrap combinations
+- 5,000 valid phase-bootstrap resamples
 
-## Repository structure
+## 6. Data availability
 
-- `data/` — data availability information and permitted analytical data files.
-- `notebooks/` — final reproducible analysis notebooks.
-- `results/` — numerical results and reproducibility tables.
-- `figures/` — final figures generated from the analyses.
-- `requirements.txt` — Python package versions used for the analysis.
+The analytical source datasets are not included in this public repository because redistribution rights for the underlying FIFA-derived data have not been established.
 
-## Software environment
+The original analysis notebook retains its existing data directory:
 
-The analyses were conducted using Python 3.14.6.
+`data/verified/`
 
-Core packages include:
+The documented source workbooks are:
+
+- `FIFA_WC2026_Analysis_Ready_Per90_M14_FIFA_Ranking_Verified_2026-11-06.xlsx`
+- `FIFA_WC2026_Analysis_Ready_Raw_Total_M14_FIFA_Ranking_Verified_2026-11-09.xlsx`
+
+Users must obtain any required data through lawful and authorized means and place the files in the expected directory using the exact filenames. The notebook's original data paths have not been changed.
+
+The primary per-90 dataset used in the archived analysis has the following recorded SHA-256 checksum:
+
+`2302cc896ab31892d059e52d3b1ef3c1370e591d2dc823bfccd49045f79cf138`
+
+See `data/README.md` for the expected dataset structure, validation requirements, and data-availability information.
+
+The run manifest notes that dataset source-audit limitations should be considered when interpreting the results.
+
+## 7. Reproducibility and limitations
+
+The archived aggregate analyses rely on verified historical OOF predictions and historical OOF SHAP archives.
+
+The internal prediction archives, SHAP archives, and intermediate numerical results are intentionally excluded from this cleaned public repository.
+
+Consequently:
+
+- The public repository is not a self-contained package for executing every notebook section from beginning to end.
+- Authorized source datasets are required for the data-loading and validation steps.
+- Notebook sections that inspect historical predictions, SHAP archives, or internal numerical results require the corresponding archived files.
+- The archived aggregate results should not be described as having been regenerated by executing the complete notebook in this public repository.
+- No claim is made that all historical intermediate outputs are publicly available.
+
+The repository provides documentation and selected materials supporting examination of the analytical workflow, subject to these data and archive limitations.
+
+## 8. Repository structure
+
+```text
+.
+├── data/
+│   └── README.md
+├── figures/
+│   ├── manuscript-facing figures
+│   └── figure data workbooks
+├── notebooks/
+│   ├── 01_Reproducible_Analysis.ipynb
+│   └── 01_Reproducible_Analysis_PUBLIC_DRAFT.ipynb
+├── scripts/
+│   ├── 01_validate_datasets.py
+│   └── 02_audit_notebook_inputs.py
+├── supplementary/
+│   ├── README.md
+│   ├── figures/
+│   └── tables/
+├── tables/
+│   ├── Table_1.docx
+│   ├── Table_2.docx
+│   └── Table_3.docx
+├── requirements.txt
+├── LICENSE
+└── README.md
+```
+
+The supplementary package contains supplementary figures, figure data, tables, and a SHA-256 checksum manifest. Its integrity check returned 24 matching files, with no missing files and no mismatches at the time of verification.
+
+Internal `outputs/` and `results/` directories are not included in the cleaned public repository.
+
+## 9. Software environment
+
+The verified analysis environment used Python 3.14.6.
+
+The checked environment included:
 
 - NumPy 2.4.6
 - pandas 3.0.3
@@ -115,43 +200,17 @@ Core packages include:
 - XGBoost 3.4.1
 - SHAP 0.52.0
 - Matplotlib 3.11.0
+- openpyxl 3.1.5
+- statsmodels 0.14.6
 
-Complete package information is provided in `requirements.txt`.
+The current `requirements.txt` is a placeholder and should not yet be treated as a complete, pinned installation specification.
 
-## Reproducibility
-
-The analyses use a fixed random seed of 42.
-
-This repository provides the analysis code and supporting materials required to reproduce the reported analytical workflow, subject to the data-availability conditions described below.
-
-The analytical source datasets are not redistributed because redistribution rights for the underlying FIFA-derived data have not been established; data requirements and expected structure are documented in `data/README.md`.
-
-## Citation
+## 10. Citation
 
 Citation information will be added when publication details become available.
 
-## License
+## 11. License
 
-The original analysis code and repository documentation produced for this
-study are released under the MIT License. See `LICENSE` for the full license
-text.
+The original analysis code and repository documentation produced for this study are released under the MIT License. See `LICENSE` for the full license text.
 
-The MIT License applies only to the original code and documentation produced
-for this study. It does **not** grant rights to FIFA-owned or third-party
-data, match reports, trademarks, logos, or other proprietary content.
-
-## Data availability
-
-The match-performance data used in this study were manually compiled from
-publicly accessible FIFA Training Centre resources and FIFA match reports
-during the FIFA World Cup 2026.
-
-Because the underlying information originates from FIFA and redistribution
-rights for the compiled analytical datasets have not been established, the
-analytical source datasets are not redistributed through this repository.
-
-The repository provides the analysis notebooks, software environment,
-derived model outputs, supporting tables, and figures documenting the
-analytical workflow. See `data/README.md` for the expected dataset structure
-and processing details.
-
+The MIT License applies only to the original code and documentation produced for this study. It does not grant rights to FIFA-owned or third-party data, match reports, trademarks, logos, or other proprietary content.

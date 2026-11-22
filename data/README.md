@@ -1,85 +1,181 @@
 # Data
 
-## Data availability
+## Data availability and restrictions
 
-The analytical datasets used in this study are not included in this repository at this stage.
+The analytical datasets used in this study are not included in this
+repository.
 
-Before public redistribution, the licensing and redistribution conditions of the underlying FIFA-derived data should be confirmed.
+The underlying datasets contain FIFA-derived information. Before
+distributing any source dataset or row-level derived data, confirm that
+the applicable licensing and redistribution conditions permit release.
+Do not upload or redistribute raw FIFA-derived data, row-level
+predictions, or row-level SHAP exports unless the necessary permissions
+have been established.
 
-The analysis notebooks expect the required input files to be placed in this directory.
+The analysis notebooks expect the required input workbooks to be placed
+directly in this `data/` directory.
 
-## Required files
+## Required input files
 
 ### 1. Primary per-90 dataset
 
-`FIFA_WC2026_Analysis_Ready_Per90_Corrected.xlsx`
+**Exact filename expected by
+`notebooks/01_Reproducible_Analysis.ipynb`:**
+
+`FIFA_WC2026_Analysis_Ready_Per90_M14_FIFA_Ranking_Verified_2026-11-06.xlsx`
 
 Expected characteristics:
 
-- 208 team-match observations
-- 104 matches
-- 51 columns
-- Win_Binary: 80 wins and 128 non-wins
-- 8 team-match observations from matches decided by penalty shootouts
-- penalty-shootout matches are coded according to the match result before the shootout; both teams are non-wins when level before the shootout
+-   208 team-match observations
+-   104 unique matches
+-   51 columns
+-   80 wins and 128 non-wins
+-   Two team-level observations per match
+-   Excel worksheet: `Sheet1`
 
-This dataset is used for the primary analysis.
+The primary notebook verifies the workbook against this SHA-256 hash
+before loading it:
 
-Eleven exposure-dependent performance indicators are represented per 90 minutes.
+`2302cc896ab31892d059e52d3b1ef3c1370e591d2dc823bfccd49045f79cf138`
 
-The per-90 exposure factor is:
+If the hash does not match, do not proceed with modelling. Restore the
+audited source workbook and verify its hash.
+
+### 2. Raw-total sensitivity dataset
+
+**Exact filename declared by
+`notebooks/01_Reproducible_Analysis.ipynb`:**
+
+`FIFA_WC2026_Analysis_Ready_Raw_Total_M14_FIFA_Ranking_Verified_2026-11-09.xlsx`
+
+The primary notebook declares the following expected SHA-256 hash for
+this file:
+
+`ab4c4018e4c050c39b75135f90ee7f2497bf9bc92dd84c0884e02a0b6c4464c6`
+
+The raw-total sensitivity analysis is a separate workflow. Confirm its
+dedicated notebook or script instructions before running it; the primary
+notebook does not execute this sensitivity analysis.
+
+Expected characteristics documented for the raw-total source dataset:
+
+-   208 team-match observations
+-   104 unique matches
+-   38 columns
+-   80 wins and 128 non-wins
+
+## Primary analytical variables
+
+The primary analysis uses 14 predictors:
+
+1.  `Ranking_Difference`
+2.  `Attempts_on_Target_per90`
+3.  `Corner_Kicks_per90`
+4.  `Crosses_per90`
+5.  `Ball_Possession_%`
+6.  `Completed_Passes_per90`
+7.  `Completed_Line_Breaks_per90`
+8.  `Defensive_Pressures_per90`
+9.  `Forced_Turnovers_per90`
+10. `Second_Balls_per90`
+11. `Saves_per90`
+12. `Save_percentage`
+13. `Distance_per_90_recalculated`
+14. `Zone4_per90`
+
+The primary notebook also requires these columns:
+
+-   `Win_Binary`
+-   `Match_ID`
+-   `Tournament_Phase`
+-   `FIFA_Ranking`
+-   `Opponent_FIFA_Ranking`
+
+The notebook checks the predictor and required-column names, the 208-row
+sample, the 104-match structure, two observations per match, and the
+outcome distribution before proceeding.
+
+## Per-90-minute normalization
+
+Eleven accumulated performance indicators are represented per 90
+minutes.
+
+The exposure factor is:
 
 `Exposure_Factor = 90 / Match_Duration`
 
-The following predictors remain unchanged rather than being normalized per 90 minutes:
+The following predictors remain in their original scale and are not
+normalized per 90 minutes:
 
-- FIFA ranking difference
-- Ball possession
-- Save percentage
-
-### 2. Raw-total sensitivity source dataset
-
-`FIFA_WC2026_Analysis_Ready_Corrected.xlsx`
-
-Expected characteristics:
-
-- 208 team-match observations
-- 104 matches
-- 38 columns
-- Win_Binary: 80 wins and 128 non-wins
-- 8 team-match observations from matches decided by penalty shootouts
-
-This file is used as the starting dataset for the raw-total sensitivity analysis.
-
-## Documented M14 correction
-
-The raw-total sensitivity notebook transparently corrects one verified data-entry discrepancy for match M14, Cabo Verde vs Spain:
-
-- Completed_Passes: 272 -> 306
-- Completed_Line_Breaks: 306 -> 57
-
-The correction is performed within the sensitivity-analysis notebook and is retained in the workflow for auditability.
+-   `Ranking_Difference`
+-   `Ball_Possession_%`
+-   `Save_percentage`
 
 ## Outcome definition
 
 The binary outcome is:
 
-- Win = 1
-- Non-win = 0
+-   `Win_Binary = 1`: win
+-   `Win_Binary = 0`: non-win (draw or loss)
 
-Penalty-shootout results are not used to redefine the match outcome. If a match is level before the shootout, both team observations are coded as non-wins.
+The outcome represents winning during the defined match-play period, not
+tournament progression.
+
+Penalty-shootout results are not used to redefine the match-play
+outcome. If a match is level before the shootout, both team observations
+are coded as non-wins.
 
 ## FIFA ranking difference
 
 Ranking difference is calculated as:
 
-`Opponent FIFA ranking position - focal-team FIFA ranking position`
+`Opponent_FIFA_Ranking - FIFA_Ranking`
 
 Therefore:
 
-- Positive values indicate that the focal team is better ranked.
-- Negative values indicate that the focal team is worse ranked.
+-   Positive values indicate that the focal team is better ranked (has
+    the lower numerical ranking position).
+-   Negative values indicate that the focal team is worse ranked.
+
+## Missing data and preprocessing
+
+The primary notebook checks the analytical variables and uses
+preprocessing within the model pipelines. Imputation is fitted on
+training data within the cross-validation workflow; do not globally
+impute missing predictor values before cross-validation.
+
+The notebook's structural and provenance checks do not independently
+re-audit every source statistic. A matching file hash establishes file
+identity relative to the specified audited workbook; it should not be
+described as a new independent verification of all underlying match
+data.
+
+## Separate sensitivity analyses
+
+The following analyses are separate workflows and are not silently
+reproduced by the primary notebook:
+
+-   Raw-total versus per-90-minute sensitivity analysis
+-   Exclusion of matches involving extra time
+-   Exclusion of matches decided by penalty shootouts
+
+Use each dedicated workflow's own documented input files, inclusion
+rules, and output provenance. Do not describe these analyses as
+reproduced by the primary notebook unless their dedicated workflows have
+been run and their outputs reconciled with the corresponding
+supplementary tables.
+
+## Source-data integrity
+
+Retain frozen source datasets unchanged. Apply documented corrections
+only within the designated analysis workflow or analysis-ready copy,
+with the correction and its provenance recorded. Do not overwrite the
+frozen source workbook.
 
 ## Public data release
 
-A public-data availability statement should be finalized only after the redistribution conditions of the underlying source data have been verified.
+Finalize any public-data availability statement only after the
+redistribution conditions of the underlying source data have been
+confirmed. The presence of analysis code or derived materials in the
+repository does not grant permission to redistribute source data or
+row-level derived files.
