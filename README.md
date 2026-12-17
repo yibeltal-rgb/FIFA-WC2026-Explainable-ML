@@ -145,7 +145,7 @@ The public repository provides the analysis notebook, dataset validation and not
 
 The following components can be independently examined or executed using the public materials:
 
-- `scripts/01_validate_datasets.py` performs structural validation of the analytical workbooks, including checks of the expected observations, matches, outcome coding, and ranking differences.
+- `scripts/01_validate_datasets.py` checks the availability and structure of both analytical workbooks, expected observation and match counts, two team observations per match, outcome counts, required primary-dataset columns, the FIFA ranking-difference formula, predictor missing values, tournament-phase counts, and file SHA-256 checksums. These checks assess dataset structure and integrity rather than independently re-auditing the underlying FIFA-derived statistics.
 - `scripts/02_audit_notebook_inputs.py` examines the dataset references in the analysis notebook.
 - The analysis notebook provides the analytical code for data preparation, model specification, grouped nested cross-validation, model evaluation, and explainability analyses. Model training and generation of new out-of-fold predictions can be performed when the authorized source datasets and required software dependencies are available and the corresponding execution option is enabled.
 
