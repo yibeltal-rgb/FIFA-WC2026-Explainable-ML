@@ -2,17 +2,9 @@
 
 ## Data availability and restrictions
 
-The analytical datasets used in this study are not included in this
-repository.
+The analytical datasets used in this study are not included in this repository. The source workbooks contain FIFA-derived information and are not redistributed as part of this release. Access to the underlying data must be obtained independently and in accordance with the applicable licensing and data-use conditions.
 
-The underlying datasets contain FIFA-derived information. Before
-distributing any source dataset or row-level derived data, confirm that
-the applicable licensing and redistribution conditions permit release.
-Do not upload or redistribute raw FIFA-derived data, row-level
-predictions, or row-level SHAP exports unless the necessary permissions
-have been established.
-
-The primary analysis notebook expects the required input workbooks to be placed in the data/verified/ directory, using the exact filenames listed below.
+Raw FIFA-derived data, row-level predictions, and row-level SHAP exports are not included in the public repository.
 
 ## Required input files
 
@@ -173,8 +165,4 @@ frozen source workbook.
 
 ## Public data release
 
-Finalize any public-data availability statement only after the
-redistribution conditions of the underlying source data have been
-confirmed. The presence of analysis code or derived materials in the
-repository does not grant permission to redistribute source data or
-row-level derived files.
+This public repository provides the original analysis code, documentation, validation scripts, and supplementary materials included in the research release. It does not distribute the underlying source datasets or row-level analytical exports. The availability of analysis code and derived materials does not grant permission to redistribute FIFA-owned or third-party data or other proprietary content.
