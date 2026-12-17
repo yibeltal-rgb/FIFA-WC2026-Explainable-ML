@@ -189,9 +189,9 @@ Internal `outputs/` and `results/` directories are not included in the cleaned p
 
 ## 9. Software environment
 
-The verified analysis environment used Python 3.14.6.
+The analysis was conducted using Python 3.14.6.
 
-The checked environment included:
+The public analysis notebook and validation scripts use the following principal software dependencies:
 
 - NumPy 2.4.6
 - pandas 3.0.3
@@ -201,9 +201,14 @@ The checked environment included:
 - SHAP 0.52.0
 - Matplotlib 3.11.0
 - openpyxl 3.1.5
-- statsmodels 0.14.6
 
-The current `requirements.txt` is a placeholder and should not yet be treated as a complete, pinned installation specification.
+The required package versions are specified in `requirements.txt` to support installation of the software dependencies for the public repository code.
+
+To install the dependencies, run:
+
+```bash
+pip install -r requirements.txt
+```
 
 ## 10. Citation
 
