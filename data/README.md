@@ -12,8 +12,7 @@ Do not upload or redistribute raw FIFA-derived data, row-level
 predictions, or row-level SHAP exports unless the necessary permissions
 have been established.
 
-The analysis notebooks expect the required input workbooks to be placed
-directly in this `data/` directory.
+The primary analysis notebook expects the required input workbooks to be placed in the data/verified/ directory, using the exact filenames listed below.
 
 ## Required input files
 
