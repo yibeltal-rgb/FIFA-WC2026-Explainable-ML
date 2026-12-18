@@ -59,7 +59,7 @@ Each supplementary figure is provided as a Word document, with available PDF and
 
 ## File integrity
 
-The `tables/SHA256SUMS_verified.txt` manifest records SHA-256 checksums for the 24 files in this supplementary package. The manifest was regenerated from the files in the project directory and independently checked against those files: all 24 entries matched, with no mismatches or missing files at the time of verification.
+The `tables/SHA256SUMS_verified.txt` manifest records SHA-256 checksums for the 30 files in this supplementary package. The manifest was regenerated from the files in the project directory and independently checked against those files: all 30 entries matched, with no mismatches or missing files at the time of verification.
 
 To verify the files again from the `supplementary/tables/` directory in PowerShell, use:
 
