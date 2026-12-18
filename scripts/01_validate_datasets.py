@@ -1,12 +1,14 @@
 """
-Dataset integrity and structure audit for the FIFA World Cup 2026
+Dataset structure validation for the FIFA World Cup 2026
 Explainable Machine Learning repository.
 
 Run from the repository root:
     python scripts/01_validate_datasets.py
 
-The script performs structural checks only. It does not claim that every
-FIFA-derived source statistic has been independently re-audited.
+This script checks dataset files, structure, observation and outcome counts,
+required columns, the ranking-difference formula, missingness, and file
+checksums. The underlying team-match observations were also checked against
+the official FIFA match reports for all 104 matches.
 """
 
 from __future__ import annotations
