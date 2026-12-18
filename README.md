@@ -187,7 +187,7 @@ Accordingly, the public repository supports examination and execution of the ava
 └── README.md
 ```
 
-The supplementary package contains supplementary figures, figure data, tables, and a SHA-256 checksum manifest. Its integrity check returned 24 matching files, with no missing files and no mismatches at the time of verification.
+The supplementary package contains supplementary figures, figure data, tables, and a SHA-256 checksum manifest. Its integrity check returned 30 matching files, with no missing files and no mismatches at the time of verification.
 
 Internal `outputs/` and `results/` directories are not included in the cleaned public repository.
 
