@@ -11,6 +11,7 @@ supplementary/
 │   ├── Figure_S1_Word.docx
 │   ├── Figure_S2_Word.docx
 │   ├── Figure_S3_Word.docx
+│   ├── Figure_S4_Word.docx
 │   ├── 02_Figures_PNG_PDF/
 │   │   ├── Figure_S1_Correlation_and_VIF.pdf
 │   │   ├── Figure_S1_Correlation_and_VIF.png
@@ -18,10 +19,12 @@ supplementary/
 │   │   ├── Figure_S2_Predictor_Distributions.png
 │   │   ├── Figure_S3_Raw_Total_Sensitivity.pdf
 │   │   └── Figure_S3_Raw_Total_Sensitivity.png
+│   │   └── Figure_S4_Zero_Denominator_Sensitivity.png
 │   └── 03_Figure_Data/
 │       ├── Figure_S1_Correlation_and_VIF_Data.xlsx
 │       ├── Figure_S2_Predictor_Distributions_Data.xlsx
 │       └── Figure_S3_Raw_Total_Sensitivity_Data.xlsx
+│       └── Figure_S4_Zero_Denominator_Sensitivity_Data.xlsx
 └── tables/
     ├── SHA256SUMS_verified.txt
     └── 01_Word_Tables/
@@ -37,11 +40,12 @@ supplementary/
         ├── Supplementary_Table_S9.docx
         ├── Supplementary_Table_S10.docx
         └── Supplementary_Table_S11.docx
+        └── Supplementary Table S12.docx
 ```
 
 ## Supplementary tables
 
-- **Supplementary Tables S1–S11:** Supporting statistical, model-performance, sensitivity, and explainability results.
+- **Supplementary Tables S1–S12:** Supporting statistical, model-performance, sensitivity, and explainability results.
 - **Extra_Time_Exclusion_Sensitivity.docx:** Sensitivity analysis excluding extra-time matches.
 
 ## Supplementary figures
@@ -49,6 +53,7 @@ supplementary/
 - **Figure S1:** Correlation and variance inflation factor (VIF) diagnostics.
 - **Figure S2:** Predictor distributions.
 - **Figure S3:** Raw-total sensitivity analysis.
+- - **Figure S4:** Zero-denominator sensitivity analysis.
 
 Each supplementary figure is provided as a Word document and as PDF and PNG exports. Supporting Excel workbooks are provided in `figures/03_Figure_Data/`.
 
