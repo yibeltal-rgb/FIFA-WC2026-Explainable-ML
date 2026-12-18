@@ -42,3 +42,6 @@ supplementary/
         ├── Supplementary_Table_S10.docx
         ├── Supplementary_Table_S11.docx
         └── Supplementary_Table_S12.docx
+## File integrity
+
+The `tables/SHA256SUMS_verified.txt` manifest records SHA-256 checksums for the 30 files in this supplementary package. The manifest was regenerated from the project directory and independently checked against those files. All 30 listed files matched their recorded SHA-256 checksums, with no missing files or checksum discrepancies at the time of verification.
