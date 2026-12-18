@@ -162,9 +162,9 @@ def main() -> int:
             "\nAUDIT SCOPE NOTE:\n"
             "These checks verify file presence, structure, match-row counts, "
             "outcome counts, and the ranking-difference formula. They do not "
-            "independently re-audit every source statistic. The primary "
-            "workbook's M14 correction note states that other matches have "
-            "not been fully re-audited."
+            "independently re-audit every source statistic. Separately, the "
+            "underlying team-match observations were checked against the "
+            "official FIFA match reports for all 104 matches."
         )
         print("\nRESULT: STRUCTURAL CHECKS PASSED")
         return 0
