@@ -55,7 +55,7 @@ supplementary/
 - **Figure S3:** Raw-total sensitivity analysis.
 - - **Figure S4:** Zero-denominator sensitivity analysis.
 
-Each supplementary figure is provided as a Word document and as PDF and PNG exports. Supporting Excel workbooks are provided in `figures/03_Figure_Data/`.
+Each supplementary figure is provided as a Word document, with available PDF and PNG exports. Supporting Excel workbooks are provided in figures/03_Figure_Data/.
 
 ## File integrity
 
